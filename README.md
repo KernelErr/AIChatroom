@@ -4,6 +4,8 @@ A multi-AI-model collaborative discussion platform. Create a topic, pick AI mode
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
+![AI Chatroom Screenshot](screenshot.jpg)
+
 ## What It Does
 
 1. **Create a task** — Define a topic and pick 2-10 AI models (via [OpenRouter](https://openrouter.ai))
@@ -38,14 +40,30 @@ A multi-AI-model collaborative discussion platform. Create a topic, pick AI mode
 >
 > If you must expose it publicly, put it behind a reverse proxy with authentication (e.g., Authelia, Authentik, Cloudflare Access).
 
-## Quick Start (Docker Compose)
+## Quick Start — Let an AI Agent Install It for You
 
-### Prerequisites
+The easiest way to set up AIChatroom is to let an AI coding agent do it. Just clone the repo, open it with your agent, and ask:
 
-- [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/)
+> Read AGENTS.md and help me install AIChatroom.
+
+This works with:
+
+| Agent | Command |
+|-------|---------|
+| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | `cd AIChatroom && claude` |
+| [OpenCode](https://github.com/opencode-ai/opencode) | `cd AIChatroom && opencode` |
+| [Cline](https://github.com/cline/cline) | Open folder in VS Code with Cline extension |
+| [Aider](https://github.com/paul-gauthier/aider) | `cd AIChatroom && aider` |
+
+The agent will read [`AGENTS.md`](AGENTS.md), check your prerequisites, configure environment variables, and start the services. All you need beforehand is:
+
+- [Docker](https://docs.docker.com/get-docker/) installed
 - An [OpenRouter API key](https://openrouter.ai/keys)
 
-### Steps
+---
+
+<details>
+<summary><strong>Manual Setup (Docker Compose)</strong></summary>
 
 ```bash
 # 1. Clone the repo
@@ -79,6 +97,8 @@ BIND_ADDRESS=100.x.x.x   # Your Tailscale IP
 docker compose down        # Stop services (keeps data)
 docker compose down -v     # Stop and delete database
 ```
+
+</details>
 
 ## Local Development (Without Docker)
 
