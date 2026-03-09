@@ -245,7 +245,8 @@ async function processParticipantTurn(
   signal: AbortSignal,
   depth: number = 0
 ): Promise<TurnResult> {
-  if (depth > 3) {
+  const MAX_TOOL_DEPTH = 3;
+  if (depth > MAX_TOOL_DEPTH) {
     logger.warn({ participantId: participant.id }, 'Max tool call depth reached');
     return { promptTokens: 0, completionTokens: 0, lastContent: '' };
   }
@@ -372,7 +373,8 @@ async function processParticipantTurn(
   });
 
   // Determine if this model supports tools
-  const tools = participant.supports_tools ? toolDefinitions : undefined;
+  // On last allowed depth, strip tools to force the model to produce text
+  const tools = (participant.supports_tools && depth < MAX_TOOL_DEPTH) ? toolDefinitions : undefined;
 
   let fullContent = '';
   let toolCalls: LLMToolCall[] = [];
@@ -431,18 +433,16 @@ async function processParticipantTurn(
             done: true,
           });
 
-          if (parsed.cleanContent) {
-            io.to(roomId).emit('message:new', {
-              ...message,
-              content: parsed.cleanContent,
-              is_streaming: false,
-              metadata,
-              persona_name: participant.persona_name,
-              persona_role: participant.persona_role,
-              avatar_color: participant.avatar_color,
-              model_slug: participant.model_slug,
-            });
-          }
+          io.to(roomId).emit('message:new', {
+            ...message,
+            content: parsed.cleanContent,
+            is_streaming: false,
+            metadata,
+            persona_name: participant.persona_name,
+            persona_role: participant.persona_role,
+            avatar_color: participant.avatar_color,
+            model_slug: participant.model_slug,
+          });
 
           // Update fullContent to clean version for turn allocator
           fullContent = parsed.cleanContent;
