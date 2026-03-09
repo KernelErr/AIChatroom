@@ -7,7 +7,7 @@ const client = new OpenAI({
   baseURL: 'https://openrouter.ai/api/v1',
   apiKey: config.openrouterApiKey,
   defaultHeaders: {
-    'HTTP-Referer': 'https://github.com/AIChatroom',
+    'HTTP-Referer': 'https://github.com/KernelErr/AIChatroom',
     'X-Title': 'AI Chatroom',
   },
 });

@@ -23,7 +23,7 @@ If Docker is not installed, guide the user to https://docs.docker.com/get-docker
 ### Step 2: Clone and Configure
 
 ```bash
-git clone https://github.com/your-username/AIChatroom.git
+git clone https://github.com/KernelErr/AIChatroom.git
 cd AIChatroom
 
 # Create .env from template

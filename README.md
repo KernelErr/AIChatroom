@@ -67,7 +67,7 @@ The agent will read [`AGENTS.md`](AGENTS.md), check your prerequisites, configur
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/your-username/AIChatroom.git
+git clone https://github.com/KernelErr/AIChatroom.git
 cd AIChatroom
 
 # 2. Copy the example env and add your API key
