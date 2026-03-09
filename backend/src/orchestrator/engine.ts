@@ -90,6 +90,9 @@ async function runDiscussion(taskId: string, io: Server, signal: AbortSignal): P
   for (let round = task.current_round + 1; round <= task.max_rounds; round++) {
     if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
 
+    // Update current_round in DB immediately so page refresh shows correct progress
+    await updateTask(taskId, { current_round: round });
+
     io.to(room.id).emit('round:start', {
       roomId: room.id,
       roundNumber: round,
